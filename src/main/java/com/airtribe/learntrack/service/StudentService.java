@@ -41,7 +41,7 @@ public class StudentService {
 
     public Student findStudentById(int id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(AppConstants.STUDENT_NOT_FOUND + id));
+                .orElseThrow(() -> new EntityNotFoundException(String.format(AppConstants.STUDENT_NOT_FOUND, id)));
     }
 
     public void updateStudentEmail(int id, String newEmail) {

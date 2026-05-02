@@ -33,10 +33,6 @@ public class Main {
         }
     }
 
-    private static void printHelloWorld(){
-        System.out.println("Hello World");
-    }
-
     private static void runMainMenu(Scanner scanner,
                                     StudentService studentService,
                                     CourseService courseService,
@@ -385,7 +381,7 @@ public class Main {
 
     private static void printMainMenu() {
         System.out.println();
-        System.out.println("===== " + AppConstants.APP_NAME + " =====");
+        System.out.printf("===== %s =====\n", AppConstants.APP_NAME);
         System.out.println("1. Student Management");
         System.out.println("2. Course Management");
         System.out.println("3. Enrollment Management");

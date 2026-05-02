@@ -5,7 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a323d61d-6a74-4d8a-ae8f-3465deb2811f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/constants/AppConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/constants/AppConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/constants/MenuOptions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/constants/MenuOptions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/CourseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/CourseService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/EnrollmentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/EnrollmentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/StudentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/service/StudentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/util/IdGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/util/IdGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/util/InputValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/airtribe/learntrack/util/InputValidator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,7 +26,7 @@
     </persistenceIdMap>
   </component>
   <component name="CopilotUserSelectedChatMode">
-    <option name="chatModeId" value="Agent" />
+    <option name="chatModeId" value="Ask" />
   </component>
   <component name="CopilotUserSelectedModel">
     <selectedModels>
@@ -175,7 +183,7 @@
       <workItem from="1777278642934" duration="7000" />
       <workItem from="1777301706473" duration="3303000" />
       <workItem from="1777614187665" duration="297000" />
-      <workItem from="1777614503535" duration="2681000" />
+      <workItem from="1777614503535" duration="16057000" />
     </task>
     <servers />
   </component>

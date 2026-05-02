@@ -5,15 +5,15 @@ public class IdGenerator {
     private static int courseIdCounter = 0;
     private static int enrollmentIdCounter = 0;
 
-    public static int getNextStudentId() {
+    public static synchronized int getNextStudentId() {
         return ++studentIdCounter;
     }
 
-    public static int getNextCourseId() {
+    public static synchronized int getNextCourseId() {
         return ++courseIdCounter;
     }
 
-    public static int getNextEnrollmentId() {
+    public static synchronized int getNextEnrollmentId() {
         return ++enrollmentIdCounter;
     }
 

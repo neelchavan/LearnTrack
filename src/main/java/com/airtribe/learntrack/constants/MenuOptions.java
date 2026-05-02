@@ -1,6 +1,6 @@
 package com.airtribe.learntrack.constants;
 
-public class MenuOptions {
+public final class MenuOptions {
 
     // Main Menu
     public static final int STUDENT_MANAGEMENT = 1;
@@ -14,7 +14,6 @@ public class MenuOptions {
     public static final int SEARCH_STUDENT_BY_ID = 3;
     public static final int UPDATE_STUDENT = 4;
     public static final int DEACTIVATE_STUDENT = 5;
-    public static final int BACK = 0;
 
     // Course Sub-Menu
     public static final int ADD_COURSE = 1;
@@ -28,6 +27,9 @@ public class MenuOptions {
     public static final int VIEW_ENROLLMENTS_BY_STUDENT = 2;
     public static final int MARK_ENROLLMENT_COMPLETED = 3;
     public static final int CANCEL_ENROLLMENT = 4;
+
+    // Exit Sub-Menu
+    public static final int BACK = 0;
 
     private MenuOptions() {
     }

@@ -32,7 +32,7 @@ public class CourseService {
 
     public Course findCourseById(int id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(AppConstants.COURSE_NOT_FOUND + id));
+                .orElseThrow(() -> new EntityNotFoundException(String.format(AppConstants.COURSE_NOT_FOUND, id)));
     }
 
     public void toggleCourseStatus(int id) {

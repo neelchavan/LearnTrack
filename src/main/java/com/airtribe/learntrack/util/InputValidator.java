@@ -17,7 +17,7 @@ public class InputValidator {
     }
 
     public static void validateEmail(String email) {
-        if (email == null || !email.contains("@") || !email.contains(".")) {
+        if (email == null || !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
             throw new InvalidInputException("Invalid email format: " + email);
         }
     }

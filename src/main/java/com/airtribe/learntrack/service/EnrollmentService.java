@@ -82,7 +82,7 @@ public class EnrollmentService {
 
     public Enrollment findEnrollmentById(int id) {
         return enrollmentRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(AppConstants.ENROLLMENT_NOT_FOUND + id));
+                .orElseThrow(() -> new EntityNotFoundException(String.format(AppConstants.ENROLLMENT_NOT_FOUND, id)));
     }
 }
 
