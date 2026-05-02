@@ -1,0 +1,208 @@
+@startuml
+title LearnTrack — Class Diagram
+
+' ----------------------
+' Packages / Entities
+' ----------------------
+package "com.airtribe.learntrack.entity" {
+  class Person {
+    - int id
+    - String firstName
+    - String lastName
+    - String email
+    + Person(int id, String firstName, String lastName, String email)
+    + int getId()
+    + String getDisplayName()
+  }
+
+  class Student {
+    - String batch
+    - boolean active
+    + Student(int id, String firstName, String lastName, String batch)
+    + Student(int id, String firstName, String lastName, String email, String batch)
+    + String getBatch()
+    + boolean isActive()
+  }
+
+  class Course {
+    - int id
+    - String courseName
+    - String description
+    - int durationInWeeks
+    - com.airtribe.learntrack.enums.CourseStatus status
+    + Course(int id, String courseName, String description, int durationInWeeks)
+    + int getId()
+  }
+
+  class Enrollment {
+    - int id
+    - int studentId
+    - int courseId
+    - String enrollmentDate
+    - com.airtribe.learntrack.enums.EnrollmentStatus status
+    + Enrollment(int id, int studentId, int courseId, String enrollmentDate)
+    + int getId()
+  }
+}
+
+' Inheritance
+Student --|> Person
+
+' ----------------------
+' Enums
+' ----------------------
+package "com.airtribe.learntrack.enums" {
+  enum CourseStatus {
+    ACTIVE
+    INACTIVE
+  }
+  enum EnrollmentStatus {
+    ACTIVE
+    COMPLETED
+    CANCELLED
+  }
+}
+
+Course ..> CourseStatus : uses
+Enrollment ..> EnrollmentStatus : uses
+
+' ----------------------
+' Repositories
+' ----------------------
+package "com.airtribe.learntrack.repository" {
+  class CourseRepository {
+    - java.util.List<Course> courses
+    + void save(Course)
+    + java.util.List<Course> findAll()
+    + java.util.Optional<Course> findById(int)
+    + boolean deleteById(int)
+  }
+
+  class StudentRepository {
+    - java.util.List<Student> students
+    + void save(Student)
+    + java.util.List<Student> findAll()
+    + java.util.Optional<Student> findById(int)
+    + boolean deleteById(int)
+  }
+
+  class EnrollmentRepository {
+    - java.util.List<Enrollment> enrollments
+    + void save(Enrollment)
+    + java.util.List<Enrollment> findAll()
+    + java.util.Optional<Enrollment> findById(int)
+    + boolean deleteById(int)
+    + java.util.List<Enrollment> findByStudentId(int)
+  }
+}
+
+' Repositories contain entities (composition)
+CourseRepository *-- Course : courses
+StudentRepository *-- Student : students
+EnrollmentRepository *-- Enrollment : enrollments
+
+' ----------------------
+' Services
+' ----------------------
+package "com.airtribe.learntrack.service" {
+  class CourseService {
+    - CourseRepository repository
+    + CourseService(CourseRepository)
+    + Course addCourse(String, String, int)
+    + java.util.List<Course> getAllCourses()
+    + Course findCourseById(int)
+    + void toggleCourseStatus(int)
+    + void updateCourse(int, String, String, int)
+  }
+
+  class StudentService {
+    - StudentRepository repository
+    + StudentService(StudentRepository)
+    + Student addStudent(String, String, String, String)
+    + Student addStudent(String, String, String)
+    + java.util.List<Student> getAllStudents()
+    + Student findStudentById(int)
+    + void updateStudentEmail(int, String)
+    + void deactivateStudent(int)
+    + void updateStudentBatch(int, String)
+  }
+
+  class EnrollmentService {
+    - EnrollmentRepository enrollmentRepository
+    - StudentService studentService
+    - CourseService courseService
+    + EnrollmentService(EnrollmentRepository, StudentService, CourseService)
+    + Enrollment enrollStudent(int, int)
+    + java.util.List<Enrollment> getEnrollmentsByStudent(int)
+    + void markCompleted(int)
+    + void cancelEnrollment(int)
+    + Enrollment findEnrollmentById(int)
+  }
+}
+
+' Service -> Repository (uses)
+CourseService ..> CourseRepository : uses
+StudentService ..> StudentRepository : uses
+EnrollmentService ..> EnrollmentRepository : uses
+
+' Service -> Service and Service -> Util (uses)
+EnrollmentService ..> StudentService : uses
+EnrollmentService ..> CourseService : uses
+
+' ----------------------
+' Utils & Exceptions
+' ----------------------
+package "com.airtribe.learntrack.util" {
+  class IdGenerator {
+    - static int studentIdCounter
+    - static int courseIdCounter
+    - static int enrollmentIdCounter
+    + static int getNextStudentId()
+    + static int getNextCourseId()
+    + static int getNextEnrollmentId()
+  }
+
+  class InputValidator {
+    + static void validateNotEmpty(String, String)
+    + static void validatePositive(int, String)
+    + static void validateEmail(String)
+  }
+}
+
+package "com.airtribe.learntrack.exception" {
+  class EntityNotFoundException <<exception>> {
+    + EntityNotFoundException(String)
+  }
+  class InvalidInputException <<exception>> {
+    + InvalidInputException(String)
+  }
+}
+
+' Uses / throws relationships
+CourseService ..> InputValidator : validates
+StudentService ..> InputValidator : validates
+EnrollmentService ..> InputValidator : validates
+
+CourseService ..> IdGenerator
+StudentService ..> IdGenerator
+EnrollmentService ..> IdGenerator
+
+CourseService ..> EntityNotFoundException : throws
+StudentService ..> EntityNotFoundException : throws
+EnrollmentService ..> EntityNotFoundException : throws
+InputValidator ..> InvalidInputException : throws
+EnrollmentService ..> InvalidInputException : throws
+
+' ----------------------
+' Notes / Metadata
+' ----------------------
+note bottom
+  Diagram generated to reflect:
+  - entities & fields from src/main/java/com/airtribe/learntrack/entity
+  - repository in-memory lists and CRUD methods
+  - service dependencies and validation/exception flows
+  Place this file at docs/Class_Diagram.puml and render with PlantUML.
+end note
+
+@enduml
+
